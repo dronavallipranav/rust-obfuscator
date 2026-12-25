@@ -2,7 +2,7 @@
 
 For coding agents asked to obfuscate someone's Rust code with this project. It is not a guide to contributing to this repo.
 
-Behavior described here was checked against `rust-obfuscator` 1.1.1 and `cryptify` 3.2.1.
+Behavior described here was checked against `rust-obfuscator` 1.1.1 and `cryptify` 3.2.2.
 
 ## Pick an approach
 
@@ -30,7 +30,7 @@ fn main() {
 
 - `encrypt_string!` takes one string literal and returns a `String`. Borrow it (`&msg`) where a `&str` is needed.
 - It cannot be used in a `const` or `static` initializer, in a pattern, or as a format string.
-- Only use it on characters up to U+00FF. Others, such as `→`, `日本` or emoji, are silently corrupted.
+- Use `cryptify` 3.2.2 or later for text with characters above U+00FF, such as `→`, `日本` or emoji. Earlier versions silently corrupt them. In an existing project, run `cargo update -p cryptify` and check the version with `cargo tree`.
 - Keep the dependency name `cryptify`. The macros expand to `cryptify::...` paths.
 
 ## Option 2: CLI
