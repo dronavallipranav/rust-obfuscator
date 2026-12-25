@@ -86,8 +86,15 @@ fn xor_cipher(input: &str, key: &str) -> String {
     input
         .chars()
         .zip(key.chars().cycle())
-        .map(|(input_char, key_char)| ((input_char as u8) ^ (key_char as u8)) as char)
+        .map(|(input_char, key_char)| xor_char(input_char, key_char))
         .collect()
+}
+
+//XOR only the low 8 bits so every char round-trips and output up to U+00FF never changes.
+//surrogates and the max code point are 256-aligned, so the result is always a valid char.
+//must match xor_char in cryptify
+fn xor_char(c: char, key_char: char) -> char {
+    char::from_u32(c as u32 ^ (key_char as u8) as u32).expect("low-byte XOR yields a valid char")
 }
 
 //for self-contained tests
@@ -97,7 +104,7 @@ fn decrypt_string(encrypted: &str) -> String {
     encrypted
         .chars()
         .zip(key.chars().cycle())
-        .map(|(encrypted_char, key_char)| ((encrypted_char as u8) ^ (key_char as u8)) as char)
+        .map(|(encrypted_char, key_char)| xor_char(encrypted_char, key_char))
         .collect()
 }
 
@@ -116,6 +123,32 @@ mod tests {
             let encrypted = xor_cipher(original, &key);
             let decrypted = decrypt_string(&encrypted);
             assert_eq!(original, decrypted, "Failed for string: {}", original);
+        }
+    }
+    //cryptify 3.2.1 and older can be paired with newer 3.x macros by cargo update,
+    //so what its decryption returns must not change
+    #[test]
+    fn test_old_cryptify_decrypts_the_same() {
+        let old_xor = |input: &str, key: &str| -> String {
+            input
+                .chars()
+                .zip(key.chars().cycle())
+                .map(|(c, k)| ((c as u8) ^ (k as u8)) as char)
+                .collect()
+        };
+        let key = "xnasff3wcedj";
+        let latin1: String = (0..=0xFFu8).map(char::from).collect();
+        assert_eq!(old_xor(&latin1, key), xor_cipher(&latin1, key));
+        for s in [latin1.as_str(), "h\u{e9}llo \u{2192} \u{65e5}\u{672c} \u{1f980}"] {
+            assert_eq!(old_xor(&old_xor(s, key), key), old_xor(&xor_cipher(s, key), key));
+        }
+    }
+    #[test]
+    fn test_every_char_round_trips() {
+        for key_char in ['\0', 'x', '\u{ff}'] {
+            for c in '\0'..=char::MAX {
+                assert_eq!(c, xor_char(xor_char(c, key_char), key_char));
+            }
         }
     }
     #[test]

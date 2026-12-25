@@ -66,18 +66,18 @@ dependencies = [
 
 [[package]]
 name = "cryptify"
-version = "3.1.1"
+version = "3.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0f7653bb506f0bcfbec6ee9f724a8196a201f0afd60d6bafb075d748b9b7398"
+checksum = "fa6bda41d3e8e4337cfa18a178e69f4404802a208fe59abc23075a81a7d373df"
 dependencies = [
- "labyrinth_macros 2.0.0",
+ "labyrinth_macros 3.0.2",
 ]
 
 [[package]]
 name = "cryptify"
-version = "3.2.1"
+version = "3.2.2"
 dependencies = [
- "labyrinth_macros 3.0.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "labyrinth_macros 3.0.3",
 ]
 
 [[package]]
@@ -118,31 +118,19 @@ dependencies = [
 
 [[package]]
 name = "labyrinth_macros"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a49a429784bf214985bd5e5c058a89889a2e5b9fc60ebd60ced2bf0429791fa4"
-dependencies = [
- "proc-macro2",
- "quote",
- "rand",
- "syn",
-]
-
-[[package]]
-name = "labyrinth_macros"
-version = "3.0.2"
-dependencies = [
- "proc-macro2",
- "quote",
- "rand",
- "syn",
-]
-
-[[package]]
-name = "labyrinth_macros"
 version = "3.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "108484a425d5e622b63194be3fb8fbf88823271912d8b63cc12917be292329b2"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "rand",
+ "syn",
+]
+
+[[package]]
+name = "labyrinth_macros"
+version = "3.0.3"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -259,7 +247,7 @@ name = "rust-obfuscator"
 version = "1.1.1"
 dependencies = [
  "clap",
- "cryptify 3.1.1",
+ "cryptify 3.2.1",
  "proc-macro2",
  "quote",
  "rand",
