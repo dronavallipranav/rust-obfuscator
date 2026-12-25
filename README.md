@@ -34,6 +34,8 @@
 
 `rust-obfuscator` is a set of tools designed to automatically obfuscate Rust source code by inserting procedural macros or by (optionally) providing the obfuscation in the source code directly. For more fine-grained obfuscation a procedural macro library [cryptify](https://crates.io/crates/cryptify) is also provided.
 
+**Using an AI coding agent?** Point it at [AGENT_INSTRUCTIONS.md](https://github.com/dronavallipranav/rust-obfuscator/blob/main/AGENT_INSTRUCTIONS.md), which covers installation, usage, limitations, and how to verify the result.
+
 ## Currently Supported
 1. string literal encryption
 2. control-flow obfuscation
